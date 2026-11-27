@@ -1,12 +1,16 @@
 package edu.io;
 
+import edu.io.token.GoldToken;
+
 public class Main {
     public static void main(String[] args) {
         Board board = new Board();
 
-        board.placeToken(2, 3, new Token("💰︎"));
-        board.placeToken(0, 0, new Token("웃"));
+        board.placeToken(2, 3, new GoldToken());
+        board.placeToken(5, 6, new GoldToken());
 
-        board.display();
+        Game game = new Game(board);
+        game.join(new Player());
+        game.start();
     }
 }

@@ -1,10 +1,20 @@
 package edu.io;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.Random;
+
+import edu.io.token.EmptyToken;
+import edu.io.token.Token;
 
 public final class Board {
-    public final int size;
+    private final int size;
     private final Token[][] grid;
+    private final Random random = new Random();
+
+    public record Coords(int col, int row) {
+    }
 
     public Board(int size) {
         if (size <= 0) {
@@ -20,8 +30,12 @@ public final class Board {
         this(8);
     }
 
+    public int size() {
+        return size;
+    }
+
     public void clean() {
-        Token emptyToken = new Token("・");
+        Token emptyToken = new EmptyToken();
         for (int row = 0; row < size; row++) {
             for (int col = 0; col < size; col++) {
                 grid[row][col] = emptyToken;
@@ -41,15 +55,30 @@ public final class Board {
     public void placeToken(int col, int row, Token token) {
         validateCoordinates(col, row);
 
-        Objects.requireNonNull(token, "Token cannot be null.");
-
-        grid[row][col] = token;
+        grid[row][col] = Objects.requireNonNull(token, "Token cannot be null.");
     }
 
     public Token peekToken(int col, int row) {
         validateCoordinates(col, row);
 
         return grid[row][col];
+    }
+
+    public Coords placeForPlayer() {
+        List<Coords> free = new ArrayList<>();
+        for (int row = 0; row < size; row++) {
+            for (int col = 0; col < size; col++) {
+                if (grid[row][col] instanceof EmptyToken) {
+                    free.add(new Coords(col, row));
+                }
+            }
+        }
+
+        if (free.isEmpty()) {
+            throw new IllegalStateException("No free square for the player.");
+        }
+
+        return free.get(random.nextInt(free.size()));
     }
 
     public void display() {

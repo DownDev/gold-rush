@@ -29,6 +29,9 @@ class GameTest {
     void new_player_token_is_on_the_board() {
         game.join(player);
         try {
+            // Find the field in the Game class that holds the board.
+            // Never do this in real-life tests!
+            // This is for educational purposes only.
             Field[] fields = Game.class.getDeclaredFields();
             for (Field field : fields) {
                 if (field.getType().equals(Board.class)) {
@@ -48,14 +51,8 @@ class GameTest {
         }
     }
 
-
     @Test
     void has_method_start() {
-        try {
-            Game.class.getMethod("start");
-        }
-        catch (Exception e) {
-            Assertions.fail(e.getMessage());
-        }
+        Assertions.assertDoesNotThrow(() -> Game.class.getMethod("start"));
     }
 }

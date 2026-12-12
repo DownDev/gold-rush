@@ -1,9 +1,6 @@
 package edu.io;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
-import java.util.Random;
 
 import edu.io.token.EmptyToken;
 import edu.io.token.Token;
@@ -11,7 +8,6 @@ import edu.io.token.Token;
 public final class Board {
     private final int size;
     private final Token[][] grid;
-    private final Random random = new Random();
 
     public record Coords(int col, int row) {
     }
@@ -64,21 +60,16 @@ public final class Board {
         return grid[row][col];
     }
 
-    public Coords placeForPlayer() {
-        List<Coords> free = new ArrayList<>();
+    public Coords getAvailableSquare() {
         for (int row = 0; row < size; row++) {
             for (int col = 0; col < size; col++) {
                 if (grid[row][col] instanceof EmptyToken) {
-                    free.add(new Coords(col, row));
+                    return new Coords(col, row);
                 }
             }
         }
 
-        if (free.isEmpty()) {
-            throw new IllegalStateException("No free square for the player.");
-        }
-
-        return free.get(random.nextInt(free.size()));
+        throw new IllegalStateException("No available square on the board.");
     }
 
     public void display() {

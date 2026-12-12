@@ -19,8 +19,8 @@ public class Game {
 
     public void join(Player player) {
         Objects.requireNonNull(player, "Player cannot be null.");
-        Board.Coords start = board.placeForPlayer();
-        player.assignToken(new PlayerToken(board, start.col(), start.row()));
+        PlayerToken token = new PlayerToken(player, board);
+        player.assignToken(token);
         this.player = player;
     }
 
